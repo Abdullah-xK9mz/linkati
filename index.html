@@ -1444,67 +1444,18 @@ function pageLinkHtml(l, i) {
     '<span class="arrow">' + lineIcon('arrowUpRight') + '</span></a>';
 }
 
-/* الغلاف: صورة لو موجودة، وإلا تدرّج من لون الصفحة */
-function pageCoverHtml(prof) {
-  if (prof.cover_url) {
-    return '<div class="page-cover">' +
-      '<div class="cover-img" style="background-image:url(&quot;' + esc(prof.cover_url) + '&quot;)"></div>' +
-      '<div class="cover-sheen"></div></div>';
-  }
-  return '<div class="page-cover"><div class="cover-pattern"></div><div class="cover-sheen"></div></div>';
-}
-
-function pageHtml(prof, links, opts) {
-  opts = opts || {};
-  const initial = (prof.display_name || prof.username || '؟').trim().charAt(0);
-  const avatar = prof.avatar_url
-    ? '<div class="page-ava-ring"><img class="page-ava" src="' + esc(prof.avatar_url) + '" alt="' + esc(prof.display_name || prof.username) + '"></div>'
-    : '<div class="page-ava-ring"><div class="page-ava">' + esc(initial) + '</div></div>';
-  const theme = prof.theme || DEFAULT_THEME;
-  const accent = prof.accent ? ' style="--p-accent:' + esc(prof.accent) + '"' : '';
-  const hasBg = !!prof.bg_url;
-  const bgLayer = hasBg
-    ? '<div class="page-bg" style="background-image:url(&quot;' + esc(prof.bg_url) + '&quot;)"></div>'
-    : '<div class="page-orbs"><i></i><i></i><i></i></div>';
-  const list = (links || []).length
-    ? links.map(pageLinkHtml).join('')
-    : '<div class="empty">' + lineIcon('link') + '<span>لسه مفيش لينكات</span></div>';
-
-  return '<div class="page' + (hasBg ? ' has-bg' : '') + (opts.instant ? ' instant' : '') + '" data-theme="' + esc(theme) + '"' + accent + '>' +
-    bgLayer +
-    '<div class="page-card">' +
-      pageCoverHtml(prof) +
-      '<div class="page-body">' +
-        '<div class="page-ava-wrap">' + avatar + '</div>' +
-        '<h1 class="page-name">' + esc(prof.display_name || prof.username) + '</h1>' +
-        '<div class="page-user">@' + esc(prof.username) + '</div>' +
-        (prof.bio ? '<p class="page-bio">' + esc(prof.bio) + '</p>' : '<div style="height:18px"></div>') +
-        '<div class="page-links">' + list + '</div>' +
-        (opts.owner ? '' :
-          '<div class="page-meta">' +
-            '<span class="pill">' + lineIcon('eye') + '<b data-views>' + (prof.views || 0) + '</b> زيارة</span>' +
-            '<button type="button" class="pill" data-act="share-page">' + lineIcon('share') + 'شارك</button>' +
-            '<button type="button" class="pill" data-act="qr-page">' + lineIcon('qr') + ' QR</button>' +
-          '</div>') +
-        (opts.owner ? '' :
-          '<div class="page-foot"><a class="cta-card" href="' + BASE_URL + '#/join">' +
-            '<span class="go">' + lineIcon('arrow') + '</span>' +
-            '<span class="cta-text"><b>اعمل صفحتك على لينكاتي</b><span>مجانًا — اسم وباسورد بس</span></span>' +
-          '</a><span class="page-sign">linkati</span></div>') +
-      '</div>' +
-    '</div></div>';
-}
-
 async function renderPublic(username) {
   const app = $('#app');
-  app.innerHTML = '<div class="page" data-theme="gold"><div class="page-card">' +
-    '<div class="page-ava-wrap"><div class="skeleton" style="width:112px;height:112px;border-radius:50%"></div></div>' +
+  app.innerHTML = '<div class="page" data-theme="' + currentSkin() + '"><div class="page-orbs"><i></i><i></i><i></i></div><div class="page-card">' +
+    '<div class="page-cover"><div class="cover-pattern"></div><div class="cover-sheen"></div></div>' +
+    '<div class="page-body">' +
+    '<div class="page-ava-wrap"><div class="skeleton" style="width:104px;height:104px;border-radius:50%"></div></div>' +
     '<div class="skeleton" style="width:56%;height:22px;margin:0 auto 10px"></div>' +
     '<div class="skeleton" style="width:34%;height:14px;margin:0 auto 22px"></div>' +
-    '<div class="skeleton" style="height:58px;margin-bottom:10px"></div>' +
-    '<div class="skeleton" style="height:58px;margin-bottom:10px"></div>' +
-    '<div class="skeleton" style="height:58px"></div>' +
-    '</div></div>';
+    '<div class="skeleton" style="height:56px;margin-bottom:10px"></div>' +
+    '<div class="skeleton" style="height:56px;margin-bottom:10px"></div>' +
+    '<div class="skeleton" style="height:56px"></div>' +
+    '</div></div></div>';
   let data = null;
   try { data = await rpc('linkati_page', { p_username: username }, CFG.key); } catch (e) { data = null; }
 
