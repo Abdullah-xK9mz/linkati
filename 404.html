@@ -177,7 +177,7 @@ img { max-width: 100%; display: block; }
 /* ---------- موبايل بعرض حقيقي ---------- */
 .stage { position: relative; display: grid; place-items: center; padding: 10px 0; perspective: 1400px; }
 .device {
-  position: relative; width: 302px; height: 624px; border-radius: 48px; padding: 11px;
+  position: relative; width: 300px; height: 600px; border-radius: 48px; padding: 11px;
   background: linear-gradient(160deg, #2b2b31, #0d0d11 42%, #232329);
   box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, .07), inset 0 0 0 1px rgba(255, 255, 255, .06);
   transform: rotateY(-8deg) rotateX(3deg) rotateZ(-1.2deg);
@@ -208,9 +208,10 @@ img { max-width: 100%; display: block; }
   animation: float 7s var(--ease) infinite;
 }
 .chip .i { width: 15px; height: 15px; color: var(--gold); }
-.chip.a { top: 74px; inset-inline-start: -18px; }
-.chip.b { bottom: 132px; inset-inline-end: -26px; animation-delay: -2.4s; }
-.chip.c { bottom: 44px; inset-inline-start: -6px; animation-delay: -4.2s; }
+.chip { pointer-events: none; }
+.chip.a { top: 46px; inset-inline-start: -26px; }
+.chip.b { top: 214px; inset-inline-end: -34px; animation-delay: -2.4s; }
+.chip.c { top: 372px; inset-inline-start: -40px; animation-delay: -4.2s; }
 .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: #5ee0a0; box-shadow: 0 0 0 0 rgba(94, 224, 160, .6); animation: pulse 2.4s infinite; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(94, 224, 160, .55); } 70% { box-shadow: 0 0 0 9px rgba(94, 224, 160, 0); } 100% { box-shadow: 0 0 0 0 rgba(94, 224, 160, 0); } }
@@ -492,7 +493,7 @@ button.pill:hover { color: var(--p-accent); border-color: var(--p-accent); }
   .features { grid-template-columns: 1fr; }
   .dash { grid-template-columns: 1fr; gap: 18px; padding-top: 20px; }
   .side { position: static; order: 2; }
-  .device { transform: none; width: 280px; height: 578px; }
+  .device { transform: none; width: 276px; height: 552px; }
   .chip.a { inset-inline-start: -4px; }
   .chip.b { inset-inline-end: -4px; }
   .grid2 { grid-template-columns: 1fr; }
