@@ -619,7 +619,10 @@ async function renderPublic(username) {
   const key = 'linkati.view.' + username.toLowerCase();
   if (!sessionStorage.getItem(key)) {
     sessionStorage.setItem(key, '1');
-    rpc('linkati_record_view', { p_username: username }, CFG.key).catch(() => {});
+    rpc('linkati_record_view', { p_username: username }, CFG.key).then(function () {
+      const meta = document.querySelector('.page-meta span');
+      if (meta) meta.textContent = '👁 ' + ((data.views || 0) + 1) + ' زيارة';
+    }).catch(() => {});
   }
 
   app.onclick = function (ev) {
@@ -996,12 +999,22 @@ function renderDash() {
 }
 
 /* ---------- 11. أحداث اللوحة ---------- */
-const saveProfile = debounce(async function (patch) {
+// بنجمّع التعديلات في طلب واحد: لو عدّلت الاسم والبايو ورا بعض، الاتنين بيتحفظوا.
+let pendingPatch = {};
+const flushProfile = debounce(async function () {
+  const patch = pendingPatch;
+  pendingPatch = {};
+  if (!Object.keys(patch).length) return;
   try {
     await rest('profiles?id=eq.' + S.user.id, { method: 'PATCH', body: patch, prefer: 'return=minimal' });
     toast('اتحفظ');
   } catch (e) { toast('مش اتحفظ، جرّب تاني'); }
 }, 700);
+
+function saveProfile(patch) {
+  Object.keys(patch).forEach(function (k) { pendingPatch[k] = patch[k]; });
+  flushProfile();
+}
 
 function wireDash() {
   const app = $('#app');
