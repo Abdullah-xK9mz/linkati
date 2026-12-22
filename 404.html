@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-skin="aurora">
+<html lang="ar" dir="rtl" data-skin="jade">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لينكاتي — كل لينكاتك في لينك واحد</title>
 <meta name="description" content="لينكاتي: اعمل صفحة واحدة فيها كل لينكاتك — انستجرام، فيسبوك، واتساب، تيك توك ويوتيوب — مع صورة وبايو وألوان، وإحصائيات للزيارات، وكود QR. مجاني.">
-<meta name="theme-color" content="#08090f">
+<meta name="theme-color" content="#08190f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="لينكاتي — كل لينكاتك في لينك واحد">
 <meta property="og:description" content="صفحة واحدة فيها كل لينكاتك، بألوانك، مع إحصائيات وكود QR.">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
-try{var _s=localStorage.getItem('linkati.skin.v1');if(_s==='jade'||_s==='sand'||_s==='aurora'){document.documentElement.setAttribute('data-skin',_s);}}catch(e){}
+try{var _s=localStorage.getItem('linkati.skin.v2');if(_s==='jade'||_s==='sand'||_s==='aurora'){document.documentElement.setAttribute('data-skin',_s);}}catch(e){}
 </script>
 <style>
 /* ==========================================================
@@ -425,20 +425,26 @@ textarea.input { resize: vertical; min-height: 92px; line-height: 1.8; }
 /* الغلاف والخلفية */
 .media-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .media {
-  position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
-  background: color-mix(in srgb, var(--bg) 55%, transparent); min-height: 108px;
-  display: grid; place-items: center; text-align: center; gap: 6px; padding: 14px;
-  transition: border-color .2s, background .2s;
+  display: flex; flex-direction: column; gap: 10px; padding: 14px;
+  border: 1px solid var(--line); border-radius: 18px;
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  transition: border-color .2s;
 }
 .media:hover { border-color: var(--line-accent); }
-.media .thumb { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .5; }
-.media .media-in { position: relative; display: grid; gap: 4px; justify-items: center; }
-.media .media-in .i { width: 20px; height: 20px; color: var(--accent); }
-.media b { font-size: 12.5px; font-weight: 600; }
-.media span { font-size: 11px; color: var(--muted-2); }
-.media .media-acts { position: relative; display: flex; gap: 6px; margin-top: 4px; }
-.media.has .thumb { opacity: 1; }
-.media.has .media-in { align-self: end; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(8px); border-radius: 10px; padding: 6px 10px; }
+.media-top b { display: block; font-size: 13.5px; font-weight: 600; }
+.media-top span { display: block; font-size: 11.5px; color: var(--muted-2); margin-top: 2px; }
+.media-img {
+  position: relative; height: 112px; border-radius: 13px; overflow: hidden;
+  border: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--bg) 70%, transparent);
+  background-size: cover; background-position: center;
+  display: grid; place-items: center;
+}
+.media-ph { display: grid; place-items: center; color: var(--muted-2); }
+.media-ph .i { width: 22px; height: 22px; }
+.media-acts { display: flex; gap: 8px; }
+.media-acts .btn { flex: 1; padding: 8px 10px; font-size: 12.5px; }
+.media-acts .btn .i { width: 15px; height: 15px; }
 
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
@@ -707,6 +713,13 @@ button.pill:hover { color: var(--p-accent); border-color: var(--p-accent); }
   .page-cover { height: 196px; border-radius: 0; }
   .page-body { padding: 0 22px; }
 }
+@media (max-width: 480px) {
+  .nav-in { height: 60px; gap: 10px; }
+  .brand { font-size: 17px; gap: 8px; }
+  .brand-mark { width: 30px; height: 30px; font-size: 17px; border-radius: 9px; }
+  .nav .btn.sm { padding: 7px 11px; font-size: 12.5px; }
+  .media-img { height: 98px; }
+}
 @media (max-width: 420px) {
   .wrap { padding: 0 16px; }
   .card, .auth-card { padding: 18px; }
@@ -940,21 +953,22 @@ const DEFAULT_THEME = 'aurora';
 
 /* ---------- شكل الموقع نفسه (مش شكل صفحة المستخدم) ---------- */
 const SKINS = [
-  { id: 'aurora', name: 'شفق',  desc: 'نيلي وسماء — الافتراضي', c: ['#8b7cff', '#3ee0d0', '#08090f'] },
-  { id: 'jade',   name: 'زمرد', desc: 'أخضر غامق ونعناع',        c: ['#35e0a1', '#c6f24a', '#05100d'] },
+  { id: 'aurora', name: 'شفق',  desc: 'نيلي وسماء', c: ['#8b7cff', '#3ee0d0', '#08090f'] },
+  { id: 'jade',   name: 'زمرد', desc: 'أخضر غامق ونعناع — الافتراضي',        c: ['#35e0a1', '#c6f24a', '#05100d'] },
   { id: 'sand',   name: 'رمل',  desc: 'فاتح دافي وطيني',          c: ['#c2552f', '#17696b', '#f4efe6'] }
 ];
-const SKIN_KEY = 'linkati.skin.v1';
+const SKIN_KEY = 'linkati.skin.v2';
+const DEFAULT_SKIN = 'jade';
 
 function currentSkin() {
   try {
     const s = localStorage.getItem(SKIN_KEY);
-    return SKINS.some(x => x.id === s) ? s : 'aurora';
-  } catch (e) { return 'aurora'; }
+    return SKINS.some(x => x.id === s) ? s : DEFAULT_SKIN;
+  } catch (e) { return DEFAULT_SKIN; }
 }
 
 function applySkin(id) {
-  if (!SKINS.some(x => x.id === id)) id = 'aurora';
+  if (!SKINS.some(x => x.id === id)) id = DEFAULT_SKIN;
   document.documentElement.setAttribute('data-skin', id);
   try { localStorage.setItem(SKIN_KEY, id); } catch (e) {}
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -1453,7 +1467,7 @@ function renderLanding() {
 
   const preview = pageHtml(sampleProfile(), sampleLinks(), { owner: true });
 
-  $('#app').innerHTML = topbar(guestBar + skinSwitcher()) +
+  $('#app').innerHTML = topbar(guestBar) +
     '<div class="wrap">' +
       '<section class="hero">' +
         '<div>' +
@@ -1512,7 +1526,7 @@ function renderLanding() {
 function renderJoin() {
   document.title = 'اعمل صفحتك | لينكاتي';
   if (S.session) { location.hash = '#/app'; return; }
-  $('#app').innerHTML = topbar('<a class="btn sm ghost" href="#/login">عندي حساب</a>' + skinSwitcher()) +
+  $('#app').innerHTML = topbar('<a class="btn sm ghost" href="#/login">عندي حساب</a>') +
     '<div class="wrap narrow auth-shell">' +
       '<div class="auth-card">' +
         '<h1>اعمل صفحتك</h1>' +
@@ -1577,7 +1591,7 @@ function renderJoin() {
 function renderLogin() {
   document.title = 'دخول | لينكاتي';
   if (S.session) { location.hash = '#/app'; return; }
-  $('#app').innerHTML = topbar('<a class="btn sm ghost" href="#/join">حساب جديد</a>' + skinSwitcher()) +
+  $('#app').innerHTML = topbar('<a class="btn sm ghost" href="#/join">حساب جديد</a>') +
     '<div class="wrap narrow auth-shell">' +
       '<div class="auth-card">' +
         '<h1>ادخل على صفحتك</h1>' +
@@ -1667,17 +1681,17 @@ function linkRowHtml(l, i) {
 }
 
 function mediaTileHtml(kind, url, title, sub) {
+  const icon = kind === 'cover' ? 'image' : 'layers';
   return '<div class="media' + (url ? ' has' : '') + '">' +
-    (url ? '<div class="thumb" style="background-image:url(&quot;' + esc(url) + '&quot;)"></div>' : '') +
-    '<div class="media-in">' +
-      lineIcon(kind === 'cover' ? 'image' : 'layers') +
-      '<b>' + esc(title) + '</b>' +
-      '<span>' + esc(sub) + '</span>' +
-      '<div class="media-acts">' +
-        '<button class="btn sm" data-act="pick-' + kind + '">' + (url ? 'تغيير' : 'اختار صورة') + '</button>' +
-        (url ? '<button class="btn sm ghost" data-act="del-' + kind + '">مسح</button>' : '') +
-      '</div>' +
-    '</div></div>';
+    '<div class="media-top"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></div>' +
+    '<div class="media-img"' + (url ? ' style="background-image:url(&quot;' + esc(url) + '&quot;)"' : '') + '>' +
+      (url ? '' : '<span class="media-ph">' + lineIcon(icon) + '</span>') +
+    '</div>' +
+    '<div class="media-acts">' +
+      '<button class="btn sm" data-act="pick-' + kind + '">' + lineIcon(icon) + (url ? 'تغيير' : 'اختار صورة') + '</button>' +
+      (url ? '<button class="btn sm ghost" data-act="del-' + kind + '">مسح</button>' : '') +
+    '</div>' +
+  '</div>';
 }
 
 function statsHtml() {
@@ -1737,7 +1751,6 @@ function renderDash() {
   }).join('');
 
   $('#app').innerHTML = topbar(
-      skinSwitcher() +
       '<a class="btn sm" href="' + url + '" target="_blank" rel="noopener">' + lineIcon('external') + 'شوف صفحتك</a>' +
       '<button class="btn sm ghost" data-act="logout" aria-label="خروج" title="خروج">' + lineIcon('logout') + '</button>'
     ) +
