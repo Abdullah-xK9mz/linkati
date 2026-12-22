@@ -280,7 +280,7 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.7; }
   .hero-actions { justify-content: center; }
   .features { grid-template-columns: 1fr; }
   .dash { grid-template-columns: 1fr; }
-  .dash .side { order: -1; }
+  .dash .side { order: 2; }
   .phone { width: 270px; }
   .grid2 { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(3, 1fr); }
@@ -542,8 +542,7 @@ async function login(username, password) {
 function logout() {
   saveSession(null);
   S.profile = null; S.links = []; S.stats = null;
-  location.hash = '';
-  location.search = '';
+  location.href = BASE_URL;
 }
 
 async function loadMine() {
@@ -586,11 +585,12 @@ function pageHtml(prof, links, opts) {
       '<div class="page-user">@' + esc(prof.username) + '</div>' +
       (prof.bio ? '<p class="page-bio">' + esc(prof.bio) + '</p>' : '') +
       '<div class="page-links">' + linkHtml + '</div>' +
-      '<div class="page-meta">' +
-        '<span>👁 ' + (prof.views || 0) + ' زيارة</span>' +
-        (opts.owner ? '' : '<button type="button" data-act="share-page">🔗 شارك</button>' +
-          '<button type="button" data-act="qr-page">QR</button>') +
-      '</div>' +
+      (opts.owner ? '' :
+        '<div class="page-meta">' +
+          '<span>👁 ' + (prof.views || 0) + ' زيارة</span>' +
+          '<button type="button" data-act="share-page">🔗 شارك</button>' +
+          '<button type="button" data-act="qr-page">QR</button>' +
+        '</div>') +
       (opts.owner ? '' :
         '<div class="page-foot"><a class="cta" href="' + BASE_URL + '#/join">اعمل صفحتك انت كمان ←</a>' +
         '<span class="tiny">made with لينكاتي</span></div>') +
