@@ -1,0 +1,24 @@
+# بيلمس مشروع Supabase كل يومين عشان الخطة المجانية ما توقّفهوش بعد أسبوع سكون.
+# الطلب بيروح على دالة في الداتابيز، فبيتسجل كنشاط حقيقي على المشروع.
+name: keep-alive
+
+on:
+  schedule:
+    - cron: '17 4 */2 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          set -e
+          URL="https://mrmgcpqqjjhrwxkejwri.supabase.co/rest/v1/rpc/linkati_username_taken"
+          KEY="sb_publishable_LaoVv8Min9rnBobcfXSDDQ_U_53Gl5c"
+          code=$(curl -sS -o body.json -w '%{http_code}' -X POST "$URL" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" \
+            -d '{"p_username":"keepalive"}')
+          echo "HTTP $code"
+          cat body.json
+          test "$code" = "200"
