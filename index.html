@@ -35,8 +35,8 @@ try{var _s=localStorage.getItem('linkati.skin.v1');if(_s==='jade'||_s==='sand'||
 
 /* ---------- skins ---------- */
 html[data-skin="aurora"] {
-  --bg: #0b0d1c;
-  --bg-2: #121632;
+  --bg: #101233;
+  --bg-2: #1a1c4a;
   --ink: #eef1fb;
   --muted: #9aa2bd;
   --muted-2: #6a7290;
@@ -63,8 +63,8 @@ html[data-skin="aurora"] {
 }
 
 html[data-skin="jade"] {
-  --bg: #07140f;
-  --bg-2: #0c211a;
+  --bg: #08190f;
+  --bg-2: #0f2a1c;
   --ink: #eafaf2;
   --muted: #93b6a8;
   --muted-2: #628276;
@@ -120,7 +120,7 @@ html[data-skin="sand"] {
 html { scroll-behavior: smooth; }
 html, body { margin: 0; padding: 0; }
 body {
-  background: var(--bg);
+  background: linear-gradient(180deg, var(--bg-2), var(--bg) 42%, var(--bg) 100%) fixed;
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 15px;
@@ -552,7 +552,7 @@ textarea.input { resize: vertical; min-height: 92px; line-height: 1.8; }
 .page-bg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; animation: bgPan 34s ease-in-out infinite alternate; }
 .page-bg::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--p-bg) 45%, transparent), color-mix(in srgb, var(--p-bg) 88%, transparent) 55%, var(--p-bg));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--p-bg) 28%, transparent), color-mix(in srgb, var(--p-bg) 66%, transparent) 55%, color-mix(in srgb, var(--p-bg) 94%, transparent));
 }
 @keyframes bgPan { from { transform: scale(1.06) translate3d(0, 0, 0); } to { transform: scale(1.16) translate3d(0, -14px, 0); } }
 
@@ -1439,7 +1439,7 @@ function topbar(inner) {
     '<a class="brand" href="' + BASE_URL + '"><span class="brand-mark">ل</span><span>لينكاتي</span></a>' +
     '<nav class="nav-links">' +
       '<a href="' + BASE_URL + '#/demo">شكل الصفحة</a>' +
-      '<a href="' + BASE_URL + '#/join">اعمل صفحة</a>' +
+      (S.session ? '<a href="' + BASE_URL + '#/app">صفحتي</a>' : '<a href="' + BASE_URL + '#/join">اعمل صفحة</a>') +
     '</nav>' +
     '<span class="spacer"></span>' + (inner || '') +
   '</div></header>';
@@ -1621,6 +1621,23 @@ function previewPhone() {
   return '<div class="phone"><div class="phone-screen" id="pv">' +
     pageHtml(S.profile || sampleProfile(), S.links || [], { owner: true }) + '</div></div>';
 }
+
+function sizePreview() {
+  const card = $('.preview-card');
+  if (!card) return;
+  const dev = $('.preview-fit .device');
+  const head = card.querySelector('.card-head');
+  const foot = card.querySelector('.preview-foot');
+  if (!dev) return;
+  const cs = getComputedStyle(card);
+  const used = (head ? head.offsetHeight : 0) + (foot ? foot.offsetHeight : 0) + 12 +
+    parseFloat(cs.paddingTop || 0) + parseFloat(cs.paddingBottom || 0);
+  const avail = card.clientHeight - used;
+  const h = Math.max(320, Math.min(640, avail || 480));
+  dev.style.height = h + 'px';
+  dev.style.width = Math.round(h / 2) + 'px';
+}
+window.addEventListener('resize', debounce(function () { sizePreview(); }, 200));
 
 function refreshPreview() {
   const pv = $('#pv');
@@ -1821,6 +1838,7 @@ function renderDash() {
     '</div>';
 
   wireDash();
+  sizePreview();
   loadStats();
 }
 
