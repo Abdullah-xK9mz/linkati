@@ -381,7 +381,8 @@ function validUsername(u) {
 }
 
 function pageUrl(username) {
-  return BASE_URL + '?p=' + encodeURIComponent(username);
+  // اللينك اللي بيتحط في البايو: /linkati/username
+  return BASE_URL + encodeURIComponent(username);
 }
 
 function fmtDate(d) {
@@ -1227,6 +1228,13 @@ async function onRoute() {
   if (qp) { await renderPublic(qp); return; }
 
   const h = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
+
+  // المسار الجديد /linkati/username — GitHub Pages بيقدّم 404.html لنفس المسار
+  const seg = location.pathname.replace(BASE_URL, '').replace(/\/+$/, '');
+  if (!h && seg && !/^(index\.html|404\.html)$/.test(seg)) {
+    await renderPublic(decodeURIComponent(seg));
+    return;
+  }
 
   if (h === '') { renderLanding(); return; }
   if (h === 'join') { renderJoin(); return; }
