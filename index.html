@@ -1552,7 +1552,10 @@ async function onRoute() {
   const h = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
 
   // المسار الجديد /linkati/username — GitHub Pages بيقدّم 404.html لنفس المسار
-  const seg = location.pathname.replace(BASE_URL, '').replace(/^\/+|\/+$/g, '');
+  const raw = location.pathname.indexOf(BASE_PATH) === 0
+    ? location.pathname.slice(BASE_PATH.length)
+    : location.pathname.replace(/^\/+/, '');
+  const seg = raw.replace(/^\/+|\/+$/g, '');
   if (!h && seg && !/^(index\.html|404\.html)$/.test(seg)) {
     await renderPublic(decodeURIComponent(seg));
     return;
