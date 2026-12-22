@@ -35,8 +35,8 @@ try{var _s=localStorage.getItem('linkati.skin.v1');if(_s==='jade'||_s==='sand'||
 
 /* ---------- skins ---------- */
 html[data-skin="aurora"] {
-  --bg: #08090f;
-  --bg-2: #0b0d18;
+  --bg: #0b0d1c;
+  --bg-2: #121632;
   --ink: #eef1fb;
   --muted: #9aa2bd;
   --muted-2: #6a7290;
@@ -52,8 +52,9 @@ html[data-skin="aurora"] {
   --grad-btn: linear-gradient(135deg, #a99cff, #8b7cff 52%, #7563f2);
   --glow: 0 0 0 1px rgba(139, 124, 255, .22), 0 20px 60px -20px rgba(139, 124, 255, .5);
   --mesh:
-    radial-gradient(58% 52% at 76% 2%, rgba(139, 124, 255, .26), transparent 70%),
-    radial-gradient(46% 44% at 14% 0%, rgba(62, 224, 208, .14), transparent 70%);
+    radial-gradient(58% 52% at 76% 2%, rgba(139, 124, 255, .42), transparent 70%),
+    radial-gradient(46% 44% at 14% 0%, rgba(62, 224, 208, .22), transparent 70%),
+    radial-gradient(40% 40% at 50% 30%, rgba(90, 70, 220, .18), transparent 72%);
   --ok: #45d9a3;
   --danger: #ff8d8d;
   --grain: .035;
@@ -62,8 +63,8 @@ html[data-skin="aurora"] {
 }
 
 html[data-skin="jade"] {
-  --bg: #05100d;
-  --bg-2: #071612;
+  --bg: #07140f;
+  --bg-2: #0c211a;
   --ink: #eafaf2;
   --muted: #93b6a8;
   --muted-2: #628276;
@@ -79,8 +80,8 @@ html[data-skin="jade"] {
   --grad-btn: linear-gradient(135deg, #6ef0bb, #35e0a1 55%, #22c98c);
   --glow: 0 0 0 1px rgba(53, 224, 161, .22), 0 20px 60px -20px rgba(53, 224, 161, .45);
   --mesh:
-    radial-gradient(58% 52% at 76% 2%, rgba(53, 224, 161, .22), transparent 70%),
-    radial-gradient(46% 44% at 12% 0%, rgba(198, 242, 74, .12), transparent 70%);
+    radial-gradient(58% 52% at 76% 2%, rgba(53, 224, 161, .34), transparent 70%),
+    radial-gradient(46% 44% at 12% 0%, rgba(198, 242, 74, .2), transparent 70%);
   --ok: #6ff0bd;
   --danger: #ff9d8d;
   --grain: .04;
@@ -516,9 +517,10 @@ textarea.input { resize: vertical; min-height: 92px; line-height: 1.8; }
 /* معاينة حيّة جانب المحرر */
 .preview-card { display: flex; flex-direction: column; min-height: 0; padding: 18px; }
 .preview-card .card-head { margin-bottom: 12px; }
-.preview-fit { flex: 1; min-height: 0; display: grid; place-items: center; }
+.preview-fit { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
 .preview-fit .device {
-  transform: none; height: 100%; max-height: 640px; aspect-ratio: 1 / 2; width: auto; padding: 9px; border-radius: 42px;
+  transform: none; width: auto; padding: 9px; border-radius: 42px;
+  height: clamp(360px, calc(100vh - 258px), 620px); aspect-ratio: 1 / 2;
 }
 .preview-fit .screen { border-radius: 34px; }
 .preview-fit .device::before, .preview-fit .device::after { display: none; }
@@ -691,7 +693,7 @@ button.pill:hover { color: var(--p-accent); border-color: var(--p-accent); }
   .features { grid-template-columns: 1fr; }
   .dash { grid-template-columns: 1fr; gap: 18px; padding-top: 18px; }
   .side { position: static; height: auto; grid-template-rows: none; order: 2; }
-  .preview-fit .device { height: 560px; max-height: none; width: 280px; }
+  .preview-fit .device { height: 540px; width: auto; }
   .device { transform: none; width: 276px; height: 552px; }
   .chip.a { inset-inline-start: -4px; }
   .chip.b { inset-inline-end: -4px; }
@@ -1439,7 +1441,7 @@ function topbar(inner) {
       '<a href="' + BASE_URL + '#/demo">شكل الصفحة</a>' +
       '<a href="' + BASE_URL + '#/join">اعمل صفحة</a>' +
     '</nav>' +
-    '<span class="spacer"></span>' + (inner || '') + skinSwitcher() +
+    '<span class="spacer"></span>' + (inner || '') +
   '</div></header>';
 }
 
@@ -1451,7 +1453,7 @@ function renderLanding() {
 
   const preview = pageHtml(sampleProfile(), sampleLinks(), { owner: true });
 
-  $('#app').innerHTML = topbar(guestBar) +
+  $('#app').innerHTML = topbar(guestBar + skinSwitcher()) +
     '<div class="wrap">' +
       '<section class="hero">' +
         '<div>' +
@@ -1510,7 +1512,7 @@ function renderLanding() {
 function renderJoin() {
   document.title = 'اعمل صفحتك | لينكاتي';
   if (S.session) { location.hash = '#/app'; return; }
-  $('#app').innerHTML = topbar('<a class="btn sm ghost" href="#/login">عندي حساب</a>') +
+  $('#app').innerHTML = topbar('<a class="btn sm ghost" href="#/login">عندي حساب</a>' + skinSwitcher()) +
     '<div class="wrap narrow auth-shell">' +
       '<div class="auth-card">' +
         '<h1>اعمل صفحتك</h1>' +
@@ -1575,7 +1577,7 @@ function renderJoin() {
 function renderLogin() {
   document.title = 'دخول | لينكاتي';
   if (S.session) { location.hash = '#/app'; return; }
-  $('#app').innerHTML = topbar('<a class="btn sm ghost" href="#/join">حساب جديد</a>') +
+  $('#app').innerHTML = topbar('<a class="btn sm ghost" href="#/join">حساب جديد</a>' + skinSwitcher()) +
     '<div class="wrap narrow auth-shell">' +
       '<div class="auth-card">' +
         '<h1>ادخل على صفحتك</h1>' +
