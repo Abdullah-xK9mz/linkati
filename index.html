@@ -2169,8 +2169,13 @@ async function uploadImage(file, kind) {
     if (!r.ok) throw new Error('upload');
     const url = CFG.url + '/storage/v1/object/public/avatars/' + path + '?v=' + Date.now();
     const body = {}; body[conf.col] = url;
+    /* رفع الصورة لازم يفعّل نوعها كمان، وإلا الصفحة تفضل تعرض التدرّج أو لون الصفحة */
+    if (kind === 'cover') { body.cover_type = 'image'; body.cover_on = true; }
+    if (kind === 'bg') { body.bg_type = 'image'; }
     await rest('profiles?id=eq.' + S.user.id, { method: 'PATCH', body: body, prefer: 'return=minimal' });
     S.profile[conf.col] = url;
+    if (kind === 'cover') { S.profile.cover_type = 'image'; S.profile.cover_on = true; }
+    if (kind === 'bg') { S.profile.bg_type = 'image'; }
     renderDash();
     toast('اتغيّر ' + conf.label);
   } catch (e) {
